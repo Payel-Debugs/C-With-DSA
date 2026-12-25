@@ -1,5 +1,7 @@
+//Priority Queue
 //wap to implement priority queue using array
 #include<stdio.h>
+#include<conio.h>
 #define MAX 4
 void insert_by_priority(int);
 void delete_by_priority(int);
@@ -13,8 +15,7 @@ void main()
     int n, ch;
     printf("\n1 - Insert an element into queue");
     printf("\n2 - Delete an element from queue");
-    printf("\n3 - Display queue elements");
-    printf("\n4 - Exit");
+    printf("\n3 - Exit");
     create();//calling
     while (1)
     {
@@ -33,14 +34,12 @@ void main()
             delete_by_priority(n);//calling n=50
             break;
         case 3: 
-            display_pqueue();//calling
-            break;
-        case 4: 
             exit(0);
         default: 
             printf("\nChoice is incorrect, Enter a correct choice");
         }
     }
+   getch();
 }
 void create()
 {
@@ -58,11 +57,13 @@ void insert_by_priority(int data)//data=n  data=15
         front++;//0
         rear++;//0
         pri_que[rear] = data;//pri_que[0]=10
+        display_pqueue();
         return;
     }    
     else
         check(data);//calling n=60
     rear++;//1
+    display_pqueue();
 }
 void check(int data)//data=10
 {
@@ -79,7 +80,7 @@ void check(int data)//data=10
             return;
         }
     }
-    pri_que[i] = data;
+    pri_que[i] = data;//
 }
 void delete_by_priority(int data)//50
 {
@@ -101,10 +102,12 @@ void delete_by_priority(int data)//50
         rear--;//-1
         if (rear == -1) 
             front = -1;//-1
+        display_pqueue();
         return;
         }
     }
     printf("\n%d not found in queue to delete", data);
+    display_pqueue();
 }
 void display_pqueue()
 {
